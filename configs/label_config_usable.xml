@@ -1,0 +1,37 @@
+<View>
+  <Header value="$tile_id"/>
+
+  <!-- 左边图片，右边选项。图片宽度由左侧容器决定：改 flex 里的 60% 或 max-width 即可调大小。 -->
+  <View style="display:flex; gap:32px; align-items:flex-start">
+    <View style="flex:0 0 60%; max-width:720px; min-width:0">
+      <Image name="img" value="$image" zoom="true" zoomControl="true" brightnessControl="true" contrastControl="true"/>
+    </View>
+
+    <!-- 右侧两列：类别（可多选，至少选一个）；unsure（勾上表示拿不准）。数字是快捷键。 -->
+    <View style="display:flex; gap:48px; align-items:flex-start">
+      <View>
+        <Header value="category (可多选)" size="5"/>
+        <Choices name="category" toName="img" choice="multiple" required="true" requiredMessage="至少选一个类别">
+          <!-- 和项目 20261012_label（id 6）当前配置一致（2026-10-20 同步） -->
+          <Choice value="clean" hotkey="1"/>
+          <Choice value="blank" hotkey="2"/>
+          <Choice value="boundary" hotkey="3"/>
+          <Choice value="tissue_blur" hotkey="4"/>
+          <Choice value="scanning_blur" hotkey="5"/>
+          <Choice value="dust" hotkey="6"/>
+          <Choice value="high_bg_empty" hotkey="7"/>
+          <Choice value="over_expose" hotkey="8"/>
+          <Choice value="alignment_error" hotkey="9"/>
+        </Choices>
+      </View>
+      <View>
+        <Header value="unsure" size="5"/>
+        <Choices name="unsure" toName="img" choice="multiple">
+          <Choice value="unsure" hotkey="0"/>
+          <Choice value="usable"/>
+          <Choice value="un-usable"/>
+        </Choices>
+      </View>
+    </View>
+  </View>
+</View>

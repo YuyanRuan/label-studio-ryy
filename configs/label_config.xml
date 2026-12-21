@@ -1,0 +1,57 @@
+<View>
+  <Header value="$tile_id"/>
+  <Image name="img" value="$image" zoom="true" zoomControl="true" brightnessControl="true" contrastControl="true"/>
+
+  <!-- 每个 key 一组：content / focus / intensity 单选（圆钮），foreign 多选（方框）。字母是快捷键。
+       新增 value：在对应的 Choices 里加一行 Choice，或用 add_choice.py（见 README）。
+       新增 key：再加一组 View + Header + Choices，放在 new-keys-here 标记之前，或用 add_choice.py。
+       加完 Save，标注员刷新页面就能看到，已有标注不受影响。
+       注意 XML 注释里不能出现两个连在一起的减号。 -->
+  <View style="display:flex; flex-wrap:wrap; gap:8px 40px; margin:8px 0">
+    <View>
+      <Header value="content" size="5"/>
+      <Choices name="content" toName="img" choice="single-radio">
+        <Choice value="nuclei" hotkey="q"/>
+        <Choice value="none" hotkey="n"/>
+      </Choices>
+    </View>
+    <View>
+      <Header value="focus" size="5"/>
+      <Choices name="focus" toName="img" choice="single-radio">
+        <Choice value="in_focus" hotkey="a"/>
+        <Choice value="uniform_oof" hotkey="s"/>
+        <Choice value="heterogeneous" hotkey="d"/>
+        <Choice value="na" hotkey="f"/>
+      </Choices>
+    </View>
+    <View>
+      <Header value="intensity" size="5"/>
+      <Choices name="intensity" toName="img" choice="single-radio">
+        <Choice value="normal" hotkey="z"/>
+        <Choice value="saturated" hotkey="x"/>
+        <Choice value="high_background" hotkey="c"/>
+      </Choices>
+    </View>
+    <View>
+      <Header value="foreign (可多选)" size="5"/>
+      <Choices name="foreign" toName="img" choice="multiple">
+        <Choice value="none" hotkey="g"/>
+        <Choice value="dust_fiber" hotkey="j"/>
+        <Choice value="bubble" hotkey="l"/>
+        <Choice value="seam" hotkey="t"/>
+      </Choices>
+    </View>
+    <!-- new-keys-here -->
+  </View>
+
+  <Choices name="flags" toName="img" choice="multiple" showInline="true">
+    <Choice value="uncertain" hotkey="i"/>
+  </Choices>
+
+  <!-- 可选：只有需要圈区域时才画。画完一种后先按 u 取消选中，再选另一种画，
+       否则会把刚画的区域改成新标签。导出时解码成 masks/<tile_id>_<label>.png -->
+  <BrushLabels name="mask" toName="img">
+    <Label value="focus" background="#FF9800"/>
+    <Label value="foreign" background="#2196F3"/>
+  </BrushLabels>
+</View>

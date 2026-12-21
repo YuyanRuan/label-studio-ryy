@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.csv
+*.png
+*.jpg
+tasks_*.json
+exports/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+<View>
+  <!-- 复查用配置：和 label_config_simple.xml 完全相同，只多了第二行 review_info
+       （复查进度 + 上一轮结果，由 make_review_tasks.py 写进任务数据）。 -->
+  <Header value="$tile_id"/>
+  <Header value="$review_info" size="6"/>
+
+  <View style="display:flex; gap:32px; align-items:flex-start">
+    <View style="flex:0 0 60%; max-width:720px; min-width:0">
+      <Image name="img" value="$image" zoom="true" zoomControl="true" brightnessControl="true" contrastControl="true"/>
+    </View>
+
+    <View style="display:flex; gap:48px; align-items:flex-start">
+      <View>
+        <Header value="category (可多选)" size="5"/>
+        <Choices name="category" toName="img" choice="multiple" required="true" requiredMessage="至少选一个类别">
+          <Choice value="clean" hotkey="1"/>
+          <Choice value="blank" hotkey="2"/>
+          <Choice value="boundary" hotkey="3"/>
+          <Choice value="tissue_blur" hotkey="4"/>
+          <Choice value="scanning_blur" hotkey="5"/>
+          <Choice value="dust" hotkey="6"/>
+          <Choice value="high_bg_empty" hotkey="7"/>
+          <Choice value="over_expose" hotkey="8"/>
+          <Choice value="alignment_error" hotkey="9"/>
+        </Choices>
+      </View>
+      <View>
+        <Header value="unsure" size="5"/>
+        <Choices name="unsure" toName="img" choice="multiple">
+          <Choice value="unsure" hotkey="0"/>
+        </Choices>
+      </View>
+    </View>
+  </View>
+</View>
